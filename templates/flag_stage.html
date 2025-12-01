@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }} - Flag Stage</title>
+    <style>
+        :root {
+            color-scheme: dark;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background: radial-gradient(circle at top, #111c33 0%, #04070f 100%);
+            color: #f5f7ff;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .stage-layout {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            max-width: 1100px;
+        }
+
+        .art-card {
+            width: min(260px, 40vw);
+            background: rgba(12, 18, 40, 0.7);
+            border: 1px solid rgba(120, 170, 255, 0.35);
+            border-radius: 16px;
+            padding: 1rem;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(8px);
+            text-align: center;
+        }
+
+        .art-card img {
+            width: 100%;
+            border-radius: 12px;
+            object-fit: cover;
+        }
+
+        .card {
+            width: min(480px, 100%);
+            background: rgba(12, 18, 40, 0.85);
+            border: 1px solid rgba(90, 150, 255, 0.35);
+            border-radius: 16px;
+            padding: 2.25rem;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+            backdrop-filter: blur(10px);
+        }
+
+        h1 {
+            margin: 0 0 0.5rem;
+            font-size: 1.85rem;
+            text-align: center;
+            letter-spacing: 0.04em;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: rgba(200, 210, 255, 0.65);
+            margin-bottom: 1.5rem;
+        }
+
+        .team {
+            text-align: center;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: rgba(200, 210, 255, 0.85);
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            background-color: rgba(14, 20, 44, 0.9);
+            color: inherit;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            transition: border 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: rgba(94, 150, 255, 0.6);
+            box-shadow: 0 0 0 3px rgba(94, 150, 255, 0.2);
+        }
+
+        button {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            border-radius: 10px;
+            border: none;
+            font-size: 1rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, #52a0ff, #7cb5ff);
+            color: #03060f;
+            cursor: pointer;
+            transition: transform 0.1s ease, box-shadow 0.1s ease;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(82, 160, 255, 0.3);
+        }
+
+        .message {
+            margin-top: 1rem;
+            min-height: 2.5rem;
+            padding: 0.75rem 1rem;
+            border-radius: 10px;
+            background: rgba(8, 14, 30, 0.75);
+            border: 1px solid transparent;
+            white-space: pre-line;
+        }
+
+        .message.success {
+            border-color: rgba(86, 201, 114, 0.5);
+            color: #bbffcf;
+        }
+
+        .message.error {
+            border-color: rgba(233, 120, 120, 0.5);
+            color: #ffd6d6;
+        }
+
+        .hint-box {
+            margin-top: 1.25rem;
+            padding: 1rem 1.25rem;
+            border-radius: 12px;
+            background: rgba(16, 24, 52, 0.75);
+            border: 1px solid rgba(120, 170, 255, 0.35);
+            color: rgba(210, 220, 255, 0.85);
+            line-height: 1.55;
+        }
+
+        .hint-box a {
+            color: #86b7ff;
+            text-decoration: underline;
+        }
+
+        .hint-box strong {
+            color: #d6e2ff;
+        }
+
+        .audio-box {
+            margin-top: 1.5rem;
+            padding: 1.25rem 1.5rem;
+            border-radius: 14px;
+            background: rgba(18, 28, 58, 0.8);
+            border: 1px solid rgba(120, 170, 255, 0.35);
+            color: rgba(210, 220, 255, 0.9);
+            text-align: center;
+        }
+
+        .audio-box p {
+            margin: 0.5rem 0 1rem;
+            color: rgba(200, 210, 250, 0.75);
+        }
+
+        .play-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            border-radius: 999px;
+            border: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            background: linear-gradient(135deg, #74b4ff, #b0d4ff);
+            color: #08132f;
+            cursor: pointer;
+            box-shadow: 0 12px 30px rgba(116, 180, 255, 0.25);
+            transition: transform 0.1s ease, box-shadow 0.1s ease;
+        }
+
+        .play-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 16px 36px rgba(116, 180, 255, 0.35);
+        }
+
+        .meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+            color: rgba(200, 210, 255, 0.65);
+        }
+
+        .actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1.25rem;
+            font-size: 0.9rem;
+        }
+
+        .actions a {
+            color: rgba(200, 210, 255, 0.7);
+            text-decoration: none;
+        }
+
+        .actions a:hover {
+            color: rgba(200, 210, 255, 0.95);
+        }
+    </style>
+</head>
+<body>
+    <div class="stage-layout">
+        {% if stage == 1 %}
+        <div class="art-card">
+            <img src="/images/castlevaniaAlu.webp" alt="Castlevania artwork" loading="lazy">
+        </div>
+        {% endif %}
+
+        <div class="card">
+            <h1>{{ title }}</h1>
+            <div class="subtitle">Flag Stage {{ stage }} of {{ total }}</div>
+            <div class="team">Logged in as {{ team }}</div>
+            <div class="meta">
+                <span>Stage {{ stage }}</span>
+                <span>{{ total - stage }} stages remaining</span>
+            </div>
+            <form id="flag-form" data-stage="{{ stage }}">
+                <label for="flag">{{ prompt }}</label>
+                <input type="text" id="flag" name="flag" placeholder="CTF{...}" required>
+                <button type="submit">Submit Flag</button>
+            </form>
+            {% if stage == 1 %}
+            <div class="hint-box">
+                <strong>Hint 1:</strong>
+                <div>{{ hint1 }}</div>
+            </div>
+            <div class="hint-box">
+                <strong>hint 2:</strong> here is a file to inspect — <a href="{{ hint2_link }}" target="_blank" rel="noopener">base64Enc.txt</a>.
+            </div>
+            <div class="hint-box">
+                <strong>note:</strong> the flag is formed by concatenating hint1 and hint2 (all lowercase, no separators). example: if hint1 is <em>hello</em> and hint2 is <em>bye</em>, the flag becomes <em>hellobye</em>.
+            </div>
+            {% endif %}
+            <div id="flag-status" class="message" aria-live="polite"></div>
+            <div class="actions">
+                <a href="/flag">Back</a>
+                <a href="/logout">Logout</a>
+            </div>
+        </div>
+
+        {% if stage == 1 %}
+        <div class="art-card">
+            <img src="/images/hella.png" alt="Hella artwork" loading="lazy">
+        </div>
+        {% elif stage == 2 %}
+        <div class="audio-box">
+            <strong>Stage 2 Audio Clue</strong>
+            <p>Play the song for inspiration as you hunt the next flag.</p>
+            <audio id="stage-audio" src="/assets/mkbird.mp3"></audio>
+            <button type="button" id="play-audio" class="play-button">Play Song</button>
+        </div>
+        {% endif %}
+    </div>
+
+    <script>
+        const form = document.getElementById('flag-form');
+        const statusBox = document.getElementById('flag-status');
+        const audioButton = document.getElementById('play-audio');
+        const stageAudio = document.getElementById('stage-audio');
+
+        form.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            statusBox.textContent = 'Checking flag...';
+            statusBox.className = 'message';
+
+            const flag = document.getElementById('flag').value;
+            const stage = Number(form.dataset.stage || '0');
+
+            try {
+                const response = await fetch('/submit-flag', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ flag, stage })
+                });
+
+                const data = await response.json();
+
+                if (response.ok && data.success) {
+                    const info = data.message || `Welcome ${data.team || ''}`;
+                    const note = data.redirect ? '\nRedirecting...' : '';
+                    statusBox.textContent = info + note;
+                    statusBox.className = 'message success';
+                    const target = data.redirect || '/success';
+                    setTimeout(() => {
+                        window.location.href = target;
+                    }, 700);
+                } else {
+                    throw new Error(data.message || 'Incorrect flag.');
+                }
+            } catch (error) {
+                statusBox.textContent = error.message || 'Unable to submit flag right now.';
+                statusBox.className = 'message error';
+            }
+        });
+
+        if (audioButton && stageAudio) {
+            audioButton.addEventListener('click', () => {
+                if (stageAudio.paused) {
+                    stageAudio.play();
+                    audioButton.textContent = 'Pause Song';
+                } else {
+                    stageAudio.pause();
+                    audioButton.textContent = 'Play Song';
+                }
+            });
+
+            stageAudio.addEventListener('ended', () => {
+                audioButton.textContent = 'Play Song';
+            });
+        }
+    </script>
+</body>
+</html>

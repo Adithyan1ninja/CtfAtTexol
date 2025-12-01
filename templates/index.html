@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CTF Welcome</title>
+    <style>
+        :root {
+            color-scheme: dark;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background: radial-gradient(circle at top, #12152b 0%, #05060e 50%, #020206 100%);
+            color: #f3f6ff;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .container {
+            width: min(420px, 100%);
+            background: rgba(10, 15, 35, 0.85);
+            border: 1px solid rgba(94, 150, 255, 0.3);
+            border-radius: 16px;
+            padding: 2rem;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.35rem;
+            letter-spacing: 0.03em;
+        }
+
+        input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            background-color: rgba(11, 17, 37, 0.9);
+            color: inherit;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            transition: border 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: rgba(94, 150, 255, 0.6);
+            box-shadow: 0 0 0 3px rgba(94, 150, 255, 0.2);
+        }
+
+        button {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            border-radius: 10px;
+            border: none;
+            font-size: 1rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, #4d7cff, #6b9cff);
+            color: #040713;
+            cursor: pointer;
+            transition: transform 0.1s ease, box-shadow 0.1s ease;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(77, 124, 255, 0.3);
+        }
+
+        .message {
+            margin-top: 1rem;
+            min-height: 2.5rem;
+            padding: 0.75rem 1rem;
+            border-radius: 10px;
+            background: rgba(8, 13, 29, 0.75);
+            border: 1px solid transparent;
+            white-space: pre-line;
+        }
+
+        .hero-image {
+            width: 100%;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+            object-fit: cover;
+            max-height: 200px;
+        }
+
+        .message.success {
+            border-color: rgba(86, 201, 114, 0.5);
+            color: #bbffcf;
+        }
+
+        .message.error {
+            border-color: rgba(233, 120, 120, 0.5);
+            color: #ffd6d6;
+        }
+
+        .hint {
+            margin-top: 1.25rem;
+            font-size: 0.9rem;
+            color: rgba(200, 210, 255, 0.6);
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <main class="container">
+        <img src="/assets/kaitokid.jpg" alt="CTF welcome" class="hero-image" />
+        <h1>CTF Sign In</h1>
+        <form id="signin-form">
+            <label for="team">Team Name</label>
+            <input type="text" id="team" placeholder="team1 / team2 / team3" required>
+
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="Enter team password" required>
+
+            <button type="submit">Enter</button>
+        </form>
+
+        <div id="status" class="message" aria-live="polite"></div>
+
+        <p class="hint">Use one of the test teams to view its profile.</p>
+    </main>
+
+    <script>
+        const form = document.getElementById('signin-form');
+        const statusBox = document.getElementById('status');
+
+        form.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            statusBox.textContent = 'Checking credentials...';
+            statusBox.className = 'message';
+
+            const team = document.getElementById('team').value;
+            const password = document.getElementById('password').value;
+
+            try {
+                const response = await fetch('/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ team, password })
+                });
+
+                const data = await response.json();
+
+                if (response.ok && data.success) {
+                    statusBox.textContent = (data.message || `Welcome ${data.team || ''}`) + '\nRedirecting...';
+                    statusBox.className = 'message success';
+                    const target = data.redirect || '/flag';
+                    setTimeout(() => {
+                        window.location.href = target;
+                    }, 600);
+                } else {
+                    throw new Error(data.message || 'Unknown error');
+                }
+            } catch (error) {
+                statusBox.textContent = error.message || 'Unable to sign in right now.';
+                statusBox.className = 'message error';
+            }
+        });
+    </script>
+</body>
+</html>

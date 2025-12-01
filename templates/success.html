@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CTF Completed</title>
+    <style>
+        :root {
+            color-scheme: dark;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background: radial-gradient(circle at top, #0d1426 0%, #03050b 100%);
+            color: #f5f7ff;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .card {
+            width: min(500px, 100%);
+            background: rgba(15, 22, 46, 0.9);
+            border: 1px solid rgba(120, 190, 255, 0.35);
+            border-radius: 18px;
+            padding: 2.5rem;
+            box-shadow: 0 26px 70px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(12px);
+            text-align: center;
+        }
+
+        h1 {
+            margin: 0 0 1rem;
+            font-size: 2rem;
+            letter-spacing: 0.05em;
+        }
+
+        .team {
+            font-weight: 700;
+            color: rgba(180, 200, 255, 0.9);
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+        }
+
+        p {
+            margin: 0.5rem 0;
+            color: rgba(205, 215, 255, 0.75);
+            line-height: 1.6;
+        }
+
+        .actions {
+            margin-top: 2rem;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.85rem 1.5rem;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #5ca4ff, #88c3ff);
+            color: #021024;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.1s ease, box-shadow 0.1s ease;
+        }
+
+        a:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 36px rgba(92, 164, 255, 0.35);
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>All Flags Captured!</h1>
+        <div class="team">Congratulations {{ team }}</div>
+        <p>You have successfully solved all {{ total }} stages of the challenge.</p>
+        <p>Feel free to share your accomplishment with your teammates and prepare for the next mission.</p>
+        <div class="actions">
+            <a href="/">Return to Home</a>
+        </div>
+    </div>
+</body>
+</html>

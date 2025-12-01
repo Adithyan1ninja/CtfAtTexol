@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CTF Flag Entry</title>
+    <style>
+        :root {
+            color-scheme: dark;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background: radial-gradient(circle at top, #111c33 0%, #04070f 100%);
+            color: #f5f7ff;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .card {
+            width: min(420px, 100%);
+            background: rgba(12, 18, 40, 0.85);
+            border: 1px solid rgba(90, 150, 255, 0.35);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+            backdrop-filter: blur(10px);
+        }
+
+        h1 {
+            margin: 0 0 1.5rem;
+            font-size: 1.75rem;
+            text-align: center;
+            letter-spacing: 0.04em;
+        }
+
+        .team {
+            text-align: center;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: rgba(200, 210, 255, 0.85);
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            background-color: rgba(14, 20, 44, 0.9);
+            color: inherit;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            transition: border 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: rgba(94, 150, 255, 0.6);
+            box-shadow: 0 0 0 3px rgba(94, 150, 255, 0.2);
+        }
+
+        button {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            border-radius: 10px;
+            border: none;
+            font-size: 1rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, #52a0ff, #7cb5ff);
+            color: #03060f;
+            cursor: pointer;
+            transition: transform 0.1s ease, box-shadow 0.1s ease;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(82, 160, 255, 0.3);
+        }
+
+        .message {
+            margin-top: 1rem;
+            min-height: 2.5rem;
+            padding: 0.75rem 1rem;
+            border-radius: 10px;
+            background: rgba(8, 14, 30, 0.75);
+            border: 1px solid transparent;
+            white-space: pre-line;
+        }
+
+        .message.success {
+            border-color: rgba(86, 201, 114, 0.5);
+            color: #bbffcf;
+        }
+
+        .message.error {
+            border-color: rgba(233, 120, 120, 0.5);
+            color: #ffd6d6;
+        }
+
+        .actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1.25rem;
+            font-size: 0.9rem;
+        }
+
+        .actions a {
+            color: rgba(200, 210, 255, 0.7);
+            text-decoration: none;
+        }
+
+        .actions a:hover {
+            color: rgba(200, 210, 255, 0.95);
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Flag Submission</h1>
+        <div class="team">Logged in as {{ team }}</div>
+        <form id="flag-form">
+            <label for="flag">Enter CTF Flag:</label>
+            <input type="text" id="flag" name="flag" placeholder="CTF{...}" required>
+            <button type="submit">Submit Flag</button>
+        </form>
+        <div id="flag-status" class="message" aria-live="polite"></div>
+        <div class="actions">
+            <a href="/">Logout</a>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('flag-form');
+        const statusBox = document.getElementById('flag-status');
+
+        form.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            statusBox.textContent = 'Checking flag...';
+            statusBox.className = 'message';
+
+            const flag = document.getElementById('flag').value;
+
+            try {
+                const response = await fetch('/submit-flag', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ flag })
+                });
+
+                const data = await response.json();
+
+                if (response.ok && data.success) {
+                    statusBox.textContent = data.message || 'Flag correct!';
+                    statusBox.className = 'message success';
+                } else {
+                    throw new Error(data.message || 'Incorrect flag.');
+                }
+            } catch (error) {
+                statusBox.textContent = error.message || 'Unable to submit flag right now.';
+                statusBox.className = 'message error';
+            }
+        });
+    </script>
+</body>
+</html>
